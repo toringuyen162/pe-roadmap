@@ -41,6 +41,10 @@ button{font:inherit;color:inherit}
 .tl{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:var(--bg);border-right:2px solid var(--ink);z-index:20;overflow-y:auto;padding:18px 16px 24px;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
 .tl.on{transform:none;visibility:visible}
 .tlbtn{transition:left .25s}
+.tlhint{position:fixed;left:0;top:calc(50% + 53px);z-index:19;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;width:46px;margin:0;padding:12px 8px;border:1.5px dashed var(--ink);border-right:0;border-radius:10px 0 0 10px;background:var(--bg);color:var(--mute);font-size:13px;line-height:1.3;text-align:center;cursor:pointer}
+.tlhint b{color:var(--ink)}
+@media(max-width:700px){.tlhint{top:auto;bottom:max(16px,env(safe-area-inset-bottom));left:128px;width:auto;max-width:calc(100vw - 144px);min-height:44px;writing-mode:horizontal-tb;transform:none;padding:8px 14px;border-right:1.5px dashed var(--ink);border-radius:22px;text-align:left}}
+.tlhint[hidden],body.tlon .tlhint{display:none}
 body.tlon .tlbtn{left:min(300px,86vw)}
 @media(max-width:999px){body.tlon::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:18}}
 @media(max-width:700px){
@@ -49,6 +53,8 @@ body.tlon .tlbtn{left:auto;right:12px;z-index:21}
 .tl{width:min(320px,86vw);padding-bottom:84px}
 .band{padding-left:16px;padding-right:16px}
 body{padding-bottom:76px}
+
+
 }
 .tlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .tlh b{font:600 21px/1 "Inter",sans-serif;letter-spacing:-.02em}
@@ -71,6 +77,7 @@ body{padding-bottom:76px}
 .tls button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 0;font-size:14px;cursor:pointer;min-height:40px}
 .tls button span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tls .ok span{color:#fff;background:var(--ok);font-weight:600;border-radius:10px;padding:0 8px;align-self:start;font-size:12px;line-height:20px}
+.tls .pg span{color:var(--blue);font-weight:600}
 .tls button[aria-current=true]{color:var(--line);font-weight:600}
 .tlg{margin-top:14px;width:100%;min-height:44px;border:1.5px dashed var(--rule);border-radius:22px;background:var(--bg);cursor:pointer;font-size:15px}
 .tlg[aria-current=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
@@ -88,6 +95,7 @@ body{padding-bottom:76px}
 .tl .tlg[aria-current=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
 </style>
 <button type="button" class="tlbtn" id="tlbtn" aria-controls="tl" aria-expanded="false">Timeline</button>
+
 <aside class="tl" id="tl" aria-label="Timeline"><div class="tlh"><b>Timeline</b></div><ol id="tll"></ol><button type="button" class="tlg" id="tlg" data-ti="g">Plan guide</button><button type="button" class="tlr" id="tlreset">Reset progress</button></aside>
 <dialog id="rsd" aria-labelledby="rsdh"><div><h2 id="rsdh">Reset all progress?</h2><p>This clears every tick and passed date in all stages, on this browser and in your Claude account. It can't be undone.</p><div class="rsb"><button type="button" id="rsno">Cancel</button><button type="button" class="go" id="rsyes">Reset progress</button></div></div></dialog>
 
@@ -137,6 +145,7 @@ header.band{padding-top:20px;padding-bottom:8px!important}
     <div><b id="pct">0%</b><span id="pctl">of the way, by lessons passed</span></div>
    </div>
   </div>
+  <button type="button" class="tlhint" id="tlhint">Open to see every stage</button>
   <div class="map" id="map" role="img" aria-label="Route map of six phases over 24 months"><svg id="svg"></svg></div>
   <div class="hint">Select a numbered station or a stage in the Timeline to open it; Plan guide holds what applies to every stage. A stage ends when its gate passes, not when its time runs out.</div>
  </div>
@@ -509,6 +518,16 @@ const P=[
  ["Stage 5: Own the problem",18,"Months 12–18","Decide what is worth building, with evidence.",[["Learn","Jobs to Be Done, assumption mapping, system design basics"],["At work","Be a developer or automation QA inside a product team; own one feature from problem to measured result"]],"One feature with the problem evidence, the metric set before building and the measured result, including something you cut.","Checked by: a product lead","As a PM you already hold much of this."],
  ["Stage 6: Switch",24,"Months 19–24","Turn the work into an offer.",[["Build","3–5 one-page case studies; Product #1 still live"],["Apply","Product companies and startups, for product-team developer roles with feature ownership; PE roles too"]],"An offer for a product-team developer role with feature ownership; 2 mock technical interviews passed first.","Checked by: an employer · interviewers","The product engineer title is the year 3–4 step."]
 ];
+// Stages 4–6: tickable items per group; the exit gate comes from P[i][5]
+const SX={
+ 3:[["Learn",["Feature flags in depth","Error tracking with Sentry","Logs you can search when something breaks","Rollbacks: practise one on Product #1","Cloud cost: read the bill and set a budget alert","Agent discipline: rules files, bounded tasks, quality gates"]],["Build",["Experiment 1 on Product #1, with a written verdict","Experiment 2, with a written verdict","Experiment 3, with a written verdict","One open-source pull request merged"]],["At work",["Own automation or a small feature in a real team"]]],
+ 4:[["Learn",["Jobs to Be Done","Assumption mapping","System design basics"]],["At work",["Work as a developer or automation QA inside a product team","Own one feature from problem to measured result"]]],
+ 5:[["Build",["Case study 1, one page","Case study 2, one page","Case study 3, one page","Product #1 still live"]],["Apply",["2 mock technical interviews passed","Target list of product companies and startups","Applications sent for product-team developer roles with feature ownership, PE roles too"]]]
+};
+const xk=(i,g,j)=>`X${i}-${g}-${j}`;
+const xT=i=>SX[i].reduce((a,g)=>a+g[1].length,0)+1;
+const xD=i=>SX[i].reduce((a,g,n)=>a+g[1].filter((_,j)=>st.s4[xk(i,n,j)]).length,0)+(st.s4[`X${i}-g`]?1:0);
+const xDone=i=>xD(i)===xT(i);
 const RO=["BA","Dev","QA","Product"];
 const FI=["All","Dev","BA","QA","Product","Combine"];
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -552,13 +571,13 @@ const pick=e=>{const g=e.target.closest("[data-i]");if(g)show(g.dataset.i==="g"?
 svg.addEventListener("click",pick);
 svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
 
-const KEY="pe-roadmap-v3";let st={ex:{},stamp:{},s2:{},s3:{}};
-try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")st={ex:o.ex||{},stamp:o.stamp||{},s2:o.s2||{},s3:o.s3||{},t:o.t||0}}catch(e){}
+const KEY="pe-roadmap-v3";let st={ex:{},stamp:{},s2:{},s3:{},s4:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")st={ex:o.ex||{},stamp:o.stamp||{},s2:o.s2||{},s3:o.s3||{},s4:o.s4||{},t:o.t||0}}catch(e){}
 let dbRef=null,busy=false,pend=false,remoteReady=false,tmr=0;
 const sync=(t,ok)=>{const el=document.getElementById("sync");if(el){el.textContent=t;el.dataset.ok=ok?"1":""}};
 const hm=()=>{const d=new Date();return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
-const hasData=()=>[st.ex,st.s2,st.s3].some(o=>Object.keys(o||{}).length);
-const copyIn=r=>{st={ex:JSON.parse(JSON.stringify(r.ex||{})),stamp:{...(r.stamp||{})},s2:{...(r.s2||{})},s3:{...(r.s3||{})},t:r.t||0};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const hasData=()=>[st.ex,st.s2,st.s3,st.s4].some(o=>Object.keys(o||{}).length);
+const copyIn=r=>{st={ex:JSON.parse(JSON.stringify(r.ex||{})),stamp:{...(r.stamp||{})},s2:{...(r.s2||{})},s3:{...(r.s3||{})},s4:{...(r.s4||{})},t:r.t||0};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const pushRemote=async()=>{if(!dbRef||!remoteReady)return;if(busy){pend=true;return}busy=true;pend=false;sync("Saving…",true);try{await dbRef.set(JSON.parse(JSON.stringify(st)));sync("Saved to your account at "+hm(),true)}catch(e){sync("Couldn't save to your account just now; kept in this browser",false)}busy=false;if(pend)pushRemote()};
 const save=()=>{st.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(tmr);if(dbRef)sync("Saving…",true);tmr=setTimeout(pushRemote,600)};
 const lid=i=>"L"+String(i+1).padStart(2,"0");
@@ -585,6 +604,15 @@ function stage2(){
 function stage3(){
  document.getElementById("s3").innerHTML=S3.map((s,k)=>`<details class="card ${s3Done(k)?"ok":""}" data-k="S${k}" ${open.has("S"+k)?"open":""}><summary><h3>Sprint ${k+1}: ${esc(s[0])}</h3><span class="n">${s[2].filter((_,j)=>st.s3[`S${k}-${j}`]).length+(st.s3[`S${k}-g`]?1:0)}/${s[2].length+1} <i class="chev" aria-hidden="true">▾</i></span><p class="meta">Weeks ${19+k*2}–${20+k*2} · ${esc(s[1])}</p></summary><ul>${s[2].map((d,j)=>`<li><label><input type="checkbox" data-s3="S${k}-${j}" ${st.s3[`S${k}-${j}`]?"checked":""}><span>${esc(d)}</span></label></li>`).join("")}<li><label><input type="checkbox" data-s3="S${k}-g" ${st.s3[`S${k}-g`]?"checked":""}><span><i class="role r-Gate">Gate</i> ${esc(s[3])}</span></label></li></ul><button type="button" class="xall" data-all>${s3Done(k)?"Deselect all":"Select all"}</button></details>`).join("");
 }
+function stageX(i){
+ const G=SX[i],row=(k,t,on)=>`<li><label><input type="checkbox" data-s4="${k}" ${on?"checked":""}><span>${t}</span></label></li>`;
+ let h=G.map(([nm,its],g)=>{const k=`X${i}-${g}`,d=its.filter((_,j)=>st.s4[xk(i,g,j)]).length,ok=d===its.length;
+  return `<details class="card ${ok?"ok":""}" data-k="${k}" ${open.has(k)?"open":""}><summary><h3>${esc(nm)}</h3><span class="n">${d}/${its.length} <i class="chev" aria-hidden="true">▾</i></span></summary><ul>${its.map((t,j)=>row(xk(i,g,j),esc(t),st.s4[xk(i,g,j)])).join("")}</ul><button type="button" class="xall" data-all>${ok?"Deselect all":"Select all"}</button></details>`}).join("");
+ const gk=`X${i}-g`,gon=!!st.s4[gk];
+ h+=`<details class="card ${gon?"ok":""}" data-k="${gk}" ${open.has(gk)?"open":""}><summary><h3>Exit gate</h3><span class="n">${gon?1:0}/1 <i class="chev" aria-hidden="true">▾</i></span><p class="meta">${esc(P[i][6])}</p></summary><ul>${row(gk,`<i class="role r-Gate">Gate</i> ${esc(P[i][5])}`,gon)}</ul></details>`;
+ document.getElementById("sx"+i).innerHTML=h;
+ document.getElementById("x"+i+"done").textContent=xD(i);document.getElementById("x"+i+"tot").textContent=xT(i);
+}
 function tally(){
  const n=S1.filter((_,i)=>lDone(i)).length,xt=S1.reduce((a,L)=>a+L[4].length,0),xd=S1.reduce((a,L,i)=>a+(st.ex[lid(i)]||[]).length,0);
  const w2=S2.filter((_,w)=>s2Done(w)).length,w3=S3.filter((_,k)=>s3Done(k)).length;
@@ -593,58 +621,70 @@ function tally(){
  document.getElementById("lbar").style.width=(xd/xt*100)+"%";document.getElementById("lpct").textContent=Math.round(xd/xt*100)+"%";
  document.getElementById("s2done").textContent=w2;document.getElementById("s3done").textContent=w3;
  document.getElementById("roles").innerHTML=RO.map(r=>{let t=0,d=0;S1.forEach((L,i)=>L[4].forEach((x,j)=>{if(x[0]===r){t++;if((st.ex[lid(i)]||[]).includes(j))d++}}));S2.forEach((_,w)=>{t++;if(st.s2[`W${w}-${r}`])d++});return `<div class="rb"><span><i class="role r-${r}">${r}</i> ${d}/${t}</span><div class="bar"><i style="width:${t?d/t*100:0}%"></i></div></div>`}).join("");
- ft=frac((n/5+w2+w3*2)/4.33);
+ ft=frac((n/5+w2+w3*2)/4.33+[3,4,5].reduce((a,i)=>a+xD(i)/xT(i)*(P[i][1]-P[i-1][1]),0));
  document.getElementById("pct").textContent=Math.round(ft*100)+"%";
  draw();
 }
 function tline(){
  const pm=ft*24,ci=P.findIndex(p=>pm<p[1]),cur=ci<0?5:ci;
- const it=(k,t,c,ok)=>`<li><button type="button" data-go="${k}" class="${ok?"ok":""}" aria-current="${k===here}">${esc(t)}<span>${ok?"✓ Done":c}</span></button></li>`;
- document.getElementById("tll").innerHTML=P.map((p,i)=>{let sub="";const cnt=i===0?[S1W.filter((_,w)=>[0,1,2,3,4].every(j=>lDone(w*5+j))).length,10,"weeks"]:i===1?[S2.filter((_,n)=>s2Done(n)).length,8,"weeks"]:i===2?[S3.filter((_,k)=>s3Done(k)).length,6,"sprints"]:null;
-  const can=i===sel&&i<3,xp=can&&!tcol.has(i);
+ const it=(k,t,c,ok)=>`<li><button type="button" data-go="${k}" class="${ok?"ok":parseInt(c)>0?"pg":""}" aria-current="${k===here}">${esc(t)}<span>${ok?"✓ Done":c}</span></button></li>`;
+ document.getElementById("tll").innerHTML=P.map((p,i)=>{let sub="";const cnt=i===0?[S1W.filter((_,w)=>[0,1,2,3,4].every(j=>lDone(w*5+j))).length,10,"weeks"]:i===1?[S2.filter((_,n)=>s2Done(n)).length,8,"weeks"]:i===2?[S3.filter((_,k)=>s3Done(k)).length,6,"sprints"]:[xD(i),xT(i),"items"];
+  const can=i===sel,xp=can&&!tcol.has(i);
   if(xp&&i===0)sub=S1W.map((n,w)=>{const ix=[0,1,2,3,4].map(j=>w*5+j),d=ix.filter(lDone).length,xt=ix.reduce((a,q)=>a+S1[q][4].length,0),xd=ix.reduce((a,q)=>a+(st.ex[lid(q)]||[]).length,0);return it("wk"+w,`Week ${w+1}: ${n}`,xd+"/"+xt,d===5)}).join("");
   if(xp&&i===1)sub=S2.map((w,n)=>it("W"+n,`Week ${n+11}: ${w[0]}`,RO.filter(r=>st.s2[`W${n}-${r}`]).length+"/4",s2Done(n))).join("");
   if(xp&&i===2)sub=S3.map((s,k)=>it("S"+k,`Sprint ${k+1}: ${s[0]}`,(s[2].filter((_,j)=>st.s3[`S${k}-${j}`]).length+(st.s3[`S${k}-g`]?1:0))+"/"+(s[2].length+1),s3Done(k))).join("");
+  if(xp&&i>2)sub=SX[i].map(([nm,its],g)=>{const d=its.filter((_,j)=>st.s4[xk(i,g,j)]).length;return it(`X${i}-${g}`,nm,d+"/"+its.length,d===its.length)}).join("")+it(`X${i}-g`,"Exit gate",(st.s4[`X${i}-g`]?1:0)+"/1",!!st.s4[`X${i}-g`]);
   return `<li class="${i===sel?"sel":""} ${i<cur?"past":""} ${xp?"xp":""}"><button type="button" data-ti="${i}"${can?` aria-expanded="${xp}"`:""}><b>${i+1}</b><span>${esc(short(p[0]))}${can?`<i class="chev" aria-hidden="true">▾</i>`:""}<small>${esc(p[2])}${cnt?` · ${cnt[0]}/${cnt[1]} ${cnt[2]} done`:""}${i===cur?" · you are here":""}</small></span></button>${sub?`<ol class="tls">${sub}</ol>`:""}</li>`}).join("");
  document.getElementById("tlg").setAttribute("aria-current",sel===-1);
 }
 const tl=document.getElementById("tl"),tlb=document.getElementById("tlbtn"),wide=()=>innerWidth>=1000;
+const tlh=document.getElementById("tlhint"),HK="pe-tlhint-seen";
+
 const tlSet=on=>{tl.classList.toggle("on",on);document.body.classList.toggle("tlon",on);tlb.setAttribute("aria-expanded",on)};
 document.addEventListener("click",e=>{if(!wide()&&tl.classList.contains("on")&&!e.target.closest("#tl,#tlbtn,#rsd")){e.preventDefault();e.stopPropagation();tlSet(false)}},true);
 tlb.addEventListener("click",()=>tlSet(!tl.classList.contains("on")));
+tlh.addEventListener("click",()=>tlSet(true));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tl.classList.contains("on")&&!document.getElementById("rsd").open)tlSet(false)});
 tl.addEventListener("click",e=>{
  const t=e.target.closest("[data-ti]"),g=e.target.closest("[data-go]");
- if(t){const v=t.dataset.ti==="g"?"g":+t.dataset.ti;if(v===sel&&v<3){if(tcol.has(v))tcol.delete(v);else tcol.add(v);tline();return}tcol.delete(v);here="";lock=false;show(v);const vs=document.querySelector(".stg:not([hidden]),.extra:not([hidden])");if(vs)vs.scrollIntoView({behavior:"smooth"})}
+ if(t){const v=t.dataset.ti==="g"?"g":+t.dataset.ti;if(v===sel){if(tcol.has(v))tcol.delete(v);else tcol.add(v);tline();return}tcol.delete(v);here="";lock=false;show(v);const vs=document.querySelector(".stg:not([hidden]),.extra:not([hidden])");if(vs)vs.scrollIntoView({behavior:"smooth"})}
  else if(g){const k=g.dataset.go;let el=k.startsWith("wk")?document.getElementById(k):document.querySelector(`details[data-k="${k}"]`);
   if(!el&&k.startsWith("wk")){role="All";all();el=document.getElementById(k)}
   if(!el)return;if(el.tagName==="DETAILS"){open.add(k);el.open=true}el.scrollIntoView({behavior:"smooth",block:"start"});here=k;lock=true;tline()}
  else return;
  if(g&&!wide())tlSet(false);
 });
-tlSet(wide());
+tlSet(false);
 document.getElementById("weeks").addEventListener("click",e=>{const h=e.target.closest(".wk>summary h3");if(!h)return;const k=h.closest(".wk").id;tlSet(true);here=k;lock=true;tline();const b=document.querySelector(`#tll [data-go="${k}"]`);if(b)b.scrollIntoView({block:"nearest"})});
 const spy=()=>{if(lock)return;const s=document.querySelector(".stg:not([hidden])");if(!s)return;let k="",pt=-1e9;s.querySelectorAll(".wk[id],details.card[data-k]").forEach(el=>{const top=el.getBoundingClientRect().top;if(top<innerHeight*.35&&top>pt+1){pt=top;k=el.id||el.dataset.k}});if(k!==here){here=k;document.querySelectorAll("#tll [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===here))}};
 let spyF=0;addEventListener("scroll",()=>{cancelAnimationFrame(spyF);spyF=requestAnimationFrame(spy)},{passive:true});
 ["wheel","touchmove","keydown"].forEach(ev=>addEventListener(ev,()=>{if(lock){lock=false;spy()}},{passive:true}));
-const all=()=>{stage1();stage2();stage3();tally()};
+const all=()=>{stage1();stage2();stage3();[3,4,5].forEach(stageX);tally()};
 document.getElementById("filter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;role=b.dataset.f;all()});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.xk){if(d.open)xClosed.delete(d.dataset.xk);else xClosed.add(d.dataset.xk);return}if(d.dataset&&d.dataset.k){if(d.open)open.add(d.dataset.k);else open.delete(d.dataset.k)}},true);
 const mark=c=>{
  if(c.dataset.x!==undefined){const k=c.dataset.k,x=+c.dataset.x,i=+k.slice(1)-1;let a=(st.ex[k]||[]).filter(v=>v!==x);if(c.checked)a.push(x);st.ex[k]=a;if(lDone(i)){if(!st.stamp[k])st.stamp[k]=ymd()}else delete st.stamp[k]}
  else if(c.dataset.s2){if(c.checked)st.s2[c.dataset.s2]=ymd();else delete st.s2[c.dataset.s2]}
  else if(c.dataset.s3){if(c.checked)st.s3[c.dataset.s3]=ymd();else delete st.s3[c.dataset.s3]}
+ else if(c.dataset.s4){if(c.checked)st.s4[c.dataset.s4]=ymd();else delete st.s4[c.dataset.s4]}
  else return false;
  return true;
 };
 document.addEventListener("change",e=>{if(mark(e.target)){save();all()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;e.preventDefault();const bx=b.closest(".exd,.card");const cs=[...bx.querySelectorAll("input[type=checkbox]")];const on=!cs.every(c=>c.checked);cs.forEach(c=>{if(c.checked!==on){c.checked=on;mark(c)}});save();all()});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-fold]");if(!b)return;const on=b.dataset.fold==="1";const ids=[...S1W.map((_,w)=>"wk"+w),...S1.map((_,i)=>lid(i)),...S2.map((_,n)=>"W"+n),...S3.map((_,k)=>"S"+k)];if(on){const cur=[...document.querySelectorAll(".stg:not([hidden]) details[data-k]")].map(d=>d.dataset.k);cur.forEach(k=>open.add(k))}else ids.forEach(k=>open.delete(k));all()});
-for(const id of ["stage2","stage3"]){const sec=document.getElementById(id),w=sec.querySelector(".lhead");w.insertAdjacentHTML("afterend",`<div class="fold"><button type="button" data-fold="1">Expand all</button><button type="button" data-fold="0">Collapse all</button></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fold]");if(!b)return;const on=b.dataset.fold==="1";const ids=[...S1W.map((_,w)=>"wk"+w),...S1.map((_,i)=>lid(i)),...S2.map((_,n)=>"W"+n),...S3.map((_,k)=>"S"+k),...[3,4,5].flatMap(i=>[...SX[i].map((_,g)=>`X${i}-${g}`),`X${i}-g`])];if(on){const cur=[...document.querySelectorAll(".stg:not([hidden]) details[data-k]")].map(d=>d.dataset.k);cur.forEach(k=>open.add(k))}else ids.forEach(k=>open.delete(k));all()});
+[5,4,3].forEach(i=>document.getElementById("stage3").insertAdjacentHTML("afterend",`<section class="band stg" id="stage${i+1}" data-st="${i}" hidden>
+ <div class="wrap">
+  <div class="lhead"><h2>${esc(P[i][0])}</h2><div style="font-size:15px"><b id="x${i}done">0</b> of <b id="x${i}tot">0</b> ticked</div></div>
+  <p class="lead">${esc(P[i][2])}: ${esc(P[i][3])} Lessons for this stage are written when you reach it, from what Stages 1–3 showed you.${P[i][7]?" "+esc(P[i][7]):""}</p>
+  <div class="cards" id="sx${i}"></div>
+ </div>
+</section>`));
+for(const id of ["stage2","stage3","stage4","stage5","stage6"]){const sec=document.getElementById(id),w=sec.querySelector(".lhead");w.insertAdjacentHTML("afterend",`<div class="fold"><button type="button" data-fold="1">Expand all</button><button type="button" data-fold="0">Collapse all</button></div>`)}
 {const rsd=document.getElementById("rsd");const ask=()=>{rsd.showModal();document.getElementById("rsno").focus()};
  document.getElementById("reset").addEventListener("click",ask);document.getElementById("tlreset").addEventListener("click",ask);
  document.getElementById("rsno").addEventListener("click",()=>rsd.close());
- document.getElementById("rsyes").addEventListener("click",()=>{st={ex:{},stamp:{},s2:{},s3:{}};save();all();rsd.close()});
+ document.getElementById("rsyes").addEventListener("click",()=>{st={ex:{},stamp:{},s2:{},s3:{},s4:{}};save();all();rsd.close()});
  rsd.addEventListener("click",e=>{if(e.target===rsd)rsd.close()})}
 
 {const w=S1W.findIndex((_,w)=>![0,1,2,3,4].every(j=>lDone(w*5+j)));open.add("wk"+(w<0?9:w))}
