@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Engineer Roadmap 2027</title>
+<meta name="claude:search" content="An interactive 24-month roadmap from manual tester to product engineer, drawn as a transit line with six stations, one per phase, each ending at a gate. A left Timeline sidebar lists the stages and shows the selected stage's goal, learning and gate. Click a numbered station or stage to open it and work through three detailed stages: 50 foundation lessons taught one role at a time (BA, Dev, QA, Product) with exercises as quality gates, eight one-week small products, and a larger product built in six sprints. A role filter shows each role on its own, and ticks save privately to the viewer's account. Looks like a metro line map paired with a study checklist. Also called a career plan, learning path or study roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study plan a person checks every day
+   IDEA a metro line map: one route, six stations, each a gate you must pass
+   PICTURE the line at true scale over 24 months, six stations, "you are here" set by work passed
+   COLOUR white ground, black ink, vermilion line, one blue for side tracks
+   TYPE Inter throughout, kept light: 600 for titles, 400/500 for text
+   LAYOUT title and figures across the top, full-width line map, station detail beneath; phone: map turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#141414,#f1efec);--mute:light-dark(#5a5754,#a8a39d);--rule:light-dark(#e4e1dc,#2e2b28);--panel:light-dark(#f5f3ef,#1c1a18);--line:light-dark(#e8431a,#ff6a42);--blue:light-dark(#1f5fcf,#79a4ff);--ok:light-dark(#1d7a46,#5fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter",system-ui,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:6px}
+h3{font-size:18px;font-weight:600}
+b,strong,dt{font-weight:600}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);margin-bottom:22px}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.tlbtn{position:fixed;left:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:19;min-width:44px;padding:16px 11px;border:0;border-radius:10px 0 0 10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer}
+.tl{position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);background:var(--bg);border-right:2px solid var(--ink);z-index:20;overflow-y:auto;padding:18px 16px 24px;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
+.tl.on{transform:none;visibility:visible}
+.tlbtn{transition:left .25s}
+body.tlon .tlbtn{left:min(300px,86vw)}
+@media(max-width:999px){body.tlon::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:18}}
+@media(max-width:700px){
+.tlbtn{top:auto;bottom:max(16px,env(safe-area-inset-bottom));left:16px;transform:none;writing-mode:horizontal-tb;border-radius:22px;padding:10px 18px;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+body.tlon .tlbtn{left:auto;right:12px;z-index:21}
+.tl{width:min(320px,86vw);padding-bottom:84px}
+.band{padding-left:16px;padding-right:16px}
+body{padding-bottom:76px}
+}
+.tlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tlh b{font:600 21px/1 "Inter",sans-serif;letter-spacing:-.02em}
+.tlh button{width:44px;height:44px;border:1.5px solid var(--rule);border-radius:50%;background:var(--bg);cursor:pointer;font-size:20px}
+.tl ol{list-style:none;margin:0;padding:0}
+#tll>li{position:relative}
+#tll>li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--line)}
+#tll>li.past::before{background:var(--ink)}
+#tll>li:first-child::before{top:18px}
+#tll>li:last-child::before{bottom:auto;height:18px}
+.tl [data-ti]{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;background:none;border:0;padding:6px 0;cursor:pointer;min-height:44px;position:relative}
+.tl [data-ti] b{width:30px;height:30px;margin-left:3px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);display:grid;place-items:center;font-size:13px}
+.tl li.sel>[data-ti] b{background:var(--line);color:#fff}
+.tl [data-ti]>span{font-weight:600;padding-top:3px}
+.tl li.sel>[data-ti]>span{color:var(--line)}
+.tl [data-ti] .chev{margin-left:6px;font-size:13px}
+.tl li.xp>[data-ti] .chev{transform:rotate(180deg)}
+.tl [data-ti] small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tls{margin:0 0 8px 46px!important;position:relative;background:var(--bg)}
+.tls button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 0;font-size:14px;cursor:pointer;min-height:40px}
+.tls button span{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tls .ok span{color:#fff;background:var(--ok);font-weight:600;border-radius:10px;padding:0 8px;align-self:start;font-size:12px;line-height:20px}
+.tls button[aria-current=true]{color:var(--line);font-weight:600}
+.tlg{margin-top:14px;width:100%;min-height:44px;border:1.5px dashed var(--rule);border-radius:22px;background:var(--bg);cursor:pointer;font-size:15px}
+.tlg[aria-current=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.tl .tlg{display:block;width:100%;padding:8px 14px;text-align:center;border:1.5px dashed var(--rule);border-radius:22px;background:var(--bg)}
+.tl .tlr{display:block;width:100%;margin-top:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:22px;background:var(--bg);color:var(--mute);cursor:pointer;font-size:15px}
+.tl .tlr[data-arm="1"]{border-color:var(--line);color:var(--line);font-weight:600}
+#rsd{border:2px solid var(--ink);border-radius:12px;padding:0;background:var(--bg);color:var(--ink);width:min(420px,calc(100vw - 32px));max-width:none}
+#rsd::backdrop{background:rgba(0,0,0,.45)}
+#rsd>div{padding:20px 22px}
+#rsd h2{font-size:22px;margin-bottom:8px}
+#rsd p{font-size:15px;color:var(--mute)}
+.rsb{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rsb button{min-height:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--rule);background:var(--bg);cursor:pointer;font-size:15px}
+.rsb .go{background:var(--line);border-color:var(--line);color:#fff;font-weight:600}
+.tl .tlg[aria-current=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
+</style>
+<button type="button" class="tlbtn" id="tlbtn" aria-controls="tl" aria-expanded="false">Timeline</button>
+<aside class="tl" id="tl" aria-label="Timeline"><div class="tlh"><b>Timeline</b></div><ol id="tll"></ol><button type="button" class="tlg" id="tlg" data-ti="g">Plan guide</button><button type="button" class="tlr" id="tlreset">Reset progress</button></aside>
+<dialog id="rsd" aria-labelledby="rsdh"><div><h2 id="rsdh">Reset all progress?</h2><p>This clears every tick and passed date in all stages, on this browser and in your Claude account. It can't be undone.</p><div class="rsb"><button type="button" id="rsno">Cancel</button><button type="button" class="go" id="rsyes">Reset progress</button></div></div></dialog>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:18px}
+.top h1{font-size:clamp(30px,4vw,46px)}
+.top p{color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.figs b{display:block;font:600 clamp(22px,2.4vw,32px)/1.1 "Inter",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.figs span{font-size:14px;color:var(--mute)}
+.map{position:relative;height:210px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.map text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.hint{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.top{grid-template-columns:1fr}.map{height:430px}}
+@media(max-width:700px){
+header.band{padding-top:20px;padding-bottom:8px!important}
+.top{gap:14px;margin-bottom:4px}
+.top h1{font-size:26px}
+.top h1+p,.map,.map+.hint{display:none}
+.figs{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;border-top:1px solid var(--rule);padding-top:12px}
+.figs b{font-size:17px;white-space:nowrap;overflow-wrap:normal}
+.figs span{font-size:11.5px;line-height:1.3;display:block}
+.figs span:not(#pctl){display:none}
+.figs>div:nth-child(1)::after{content:"plan";display:block;font-size:11.5px;color:var(--mute)}
+.figs>div:nth-child(2)::after{content:"a week";display:block;font-size:11.5px;color:var(--mute)}
+.figs>div:nth-child(3)::after{content:"to pass";display:block;font-size:11.5px;color:var(--mute)}
+#pctl{font-size:0}
+#pctl::after{content:"done";font-size:11.5px}
+.stg .lead,.extra .lead,#roles{display:none}
+.stg.band,.extra.band{padding-top:20px;padding-bottom:20px}
+.ls details:not([open]) .w{display:none}
+.ls summary{padding:10px 2px}
+}
+</style>
+<header class="band" style="padding-bottom:20px">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>From manual tester to product engineer</h1>
+    <p>A 24-month part-time plan. It ends with a product-team developer role you can own features in; the product engineer title most likely follows in year 3 or 4.</p>
+   </div>
+   <div class="figs">
+    <div><b>24 months</b><span>start when you are ready, go at your pace</span></div>
+    <div><b>10–12 h</b><span>a week, beside a full-time job</span></div>
+    <div><b>6 gates</b><span>each passed without AI writing the answer</span></div>
+    <div><b id="pct">0%</b><span id="pctl">of the way, by lessons passed</span></div>
+   </div>
+  </div>
+  <div class="map" id="map" role="img" aria-label="Route map of six phases over 24 months"><svg id="svg"></svg></div>
+  <div class="hint">Select a numbered station or a stage in the Timeline to open it; Plan guide holds what applies to every stage. A stage ends when its gate passes, not when its time runs out.</div>
+ </div>
+</header>
+
+<style>
+.detail{background:var(--panel)}
+.detail.band{padding-block:clamp(20px,2.6vw,32px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:8px 14px;border:1.5px solid var(--rule);background:var(--bg);border-radius:22px;cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{border-color:var(--line);background:var(--line);color:#fff;font-weight:600}
+.tabs .gd{border-style:dashed;margin-left:auto}
+.tabs .gd[aria-selected=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.tabs .gd{margin-left:0}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:6px}
+.dhead span{color:var(--mute);white-space:nowrap}
+.gate{border:2px solid var(--ink);border-radius:10px;padding:12px 16px;background:var(--bg)}
+.gate h3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gate h3::before{content:"";width:14px;height:14px;border:3px solid var(--line);border-radius:50%;flex:none}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0 0;font-size:15px}
+.dl dt{font-weight:600;margin:0}
+.dl dd{margin:0}
+.dl ul{margin:4px 0 0;padding-left:20px}
+.chk{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:700px){.dgrid{grid-template-columns:1fr}}
+.tl #phase{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.tl #phase .tabs{display:none}
+.tl #phase .dgrid{grid-template-columns:1fr;gap:12px}
+.tl #phase h2{font-size:20px}
+.tl #phase .dhead{margin-bottom:2px}
+.tl #phase p{font-size:15px}
+.tl #phase .dl{grid-template-columns:1fr;gap:2px;font-size:14px}
+.tl #phase .dl dd{margin-bottom:6px}
+.tl #phase .gate{padding:10px 12px}
+.tl #phase .gate h3{font-size:16px}
+body{transition:padding-left .25s}
+@media(min-width:1000px){body.tlon{padding-left:300px}}
+</style>
+
+<style>
+.lessons{background:var(--panel)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:12px}
+.bar{height:10px;background:var(--rule);border-radius:5px;overflow:hidden;width:min(320px,100%)}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filter button{min-height:34px;padding:4px 12px;font-size:14px!important;border:1.5px solid var(--rule);background:var(--bg);border-radius:22px;cursor:pointer;font-size:15px}
+.filter button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.weeks{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.wk h3{margin-bottom:6px;cursor:pointer}
+.ls{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.ls>li{border-bottom:1px solid var(--rule)}
+.ls summary{display:grid;grid-template-columns:24px 3.6em minmax(0,1fr) auto;gap:2px 10px;padding:12px 2px;cursor:pointer;list-style:none;align-items:start}
+.ls summary::-webkit-details-marker{display:none}
+.ls .dot{width:22px;height:22px;border:2px solid var(--rule);border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;margin-top:1px}
+.ls li.ok .dot{background:var(--ok);border-color:var(--ok)}
+.ls .d{white-space:nowrap;color:var(--mute);font-size:15px}
+.ls .t{font-weight:500}
+.ls .n{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ls .w,.ls .s,.ls .lr{grid-column:3/5;font-size:14px;color:var(--mute)}
+.ls .s{color:var(--ok);font-weight:600;font-size:13px}
+.ls details[open] summary .t{color:var(--line)}
+.xs{margin:0 0 12px;padding:0 0 0 34px;list-style:none}
+.refs{margin:0 0 4px;padding-left:34px;font-size:15px;max-width:none;color:var(--mute)}
+.refs a{color:var(--blue)}
+.exd{margin:2px 0 10px 34px}
+.exd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px}
+.exd>summary::-webkit-details-marker{display:none}
+.exd .xc{font-weight:400;color:var(--mute)}
+.exd .xall{min-height:32px;padding:2px 12px;margin:0 0 0 4px;font-size:13px;font-weight:400}
+.exd .xs{padding-left:0;margin-bottom:4px}
+@media(max-width:420px){.exd{margin-left:0}}
+.chev{font-style:normal;display:inline-block;transition:transform .2s}
+details[open]>summary .chev{transform:rotate(180deg)}
+@media(pointer:coarse){.filter button,.fold button{min-height:44px}}
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:start}
+.fold{display:flex;gap:6px;margin-bottom:14px}
+.fold button{min-height:34px;padding:4px 12px;font-size:14px!important;border:1.5px solid var(--rule);background:var(--bg);border-radius:22px;cursor:pointer;font-size:15px}
+.card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary .meta{grid-column:1/3}
+.card>summary .n{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.card[open]>summary{margin-bottom:6px}
+@media(max-width:420px){.refs{padding-left:0}}
+.xs label,.card label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:7px 0;cursor:pointer;font-size:15px}
+.xs input,.card input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ok)}
+.xs input:checked+span,.card input:checked+span{color:var(--mute);text-decoration:line-through}
+.role{font-style:normal;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;margin-right:4px;white-space:nowrap;color:#fff;text-decoration:none;display:inline-block}
+.r-BA{background:var(--blue)}.r-Dev{background:var(--ink);color:var(--bg)}.r-QA{background:var(--ok)}.r-Product{background:var(--line)}.r-Career,.r-Combine{background:var(--mute)}.r-Gate{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 24px;margin:0 0 22px}
+.rb span{font-size:14px;display:block;margin-bottom:4px}.rb .bar{width:100%}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:16px 18px}
+.card.ok{border:2px solid var(--ok)}
+.card h3{margin-bottom:2px}
+.card .meta{font-size:14px;color:var(--mute);margin:0 0 6px}
+.card ul{list-style:none;padding:0;margin:0}
+.xall{min-height:44px;padding:6px 14px;border:1.5px solid var(--rule);border-radius:22px;background:var(--bg);cursor:pointer;font-size:14px;margin:4px 0 6px}
+.reset{min-height:44px;padding:8px 14px;border:1.5px solid var(--rule);border-radius:22px;background:var(--bg);cursor:pointer}
+.empty{color:var(--mute);font-size:15px;padding:10px 0}
+.sync{font-size:13px;color:var(--mute);margin-top:6px}
+.sync[data-ok="1"]::before{content:"● ";color:var(--ok)}
+@media(max-width:800px){.weeks,.cards{grid-template-columns:1fr}}
+@media(max-width:600px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.ls summary{grid-template-columns:24px minmax(0,1fr) auto}.ls .d{grid-column:2}.ls .t{grid-column:2}.ls .n{grid-column:3;grid-row:1}.ls .w,.ls .s,.ls .lr{grid-column:2/4}.xs{padding-left:0}}
+</style>
+<section class="band lessons stg" id="lessons" data-st="0">
+ <div class="wrap">
+  <div class="lhead">
+   <div><h2>Stage 1: foundations, one role at a time</h2></div>
+   <div><div style="font-size:15px;margin-bottom:6px"><b id="ldone">0</b> of <b id="ltot">50</b> lessons passed · <b id="xdone">0</b> of <b id="xtot">0</b> exercises</div><div style="display:flex;align-items:center;gap:10px"><div class="bar"><i id="lbar"></i></div><b id="lpct" style="font-size:15px;font-variant-numeric:tabular-nums">0%</b></div><div class="sync" id="sync" role="status" aria-live="polite">Saved in this browser</div></div>
+  </div>
+  <p class="lead">Each week has two Dev sessions, one BA, one QA, then a 3-hour weekend session that combines them. Every lesson ends with 3–5 exercises done the same day: it passes only when all are ticked, and the date is stamped then. Pick a role to see its lessons on their own.</p>
+  <div class="bar2"><div class="filter" id="filter" role="group" aria-label="Show lessons for one role"></div><div class="fold"><button type="button" data-fold="1">Expand all</button><button type="button" data-fold="0">Collapse all</button></div></div>
+  <div class="roles" id="roles"></div>
+  <div class="weeks" id="weeks"></div>
+ </div>
+</section>
+
+<section class="band stg" id="stage2" data-st="1" hidden>
+ <div class="wrap">
+  <div class="lhead"><h2>Stage 2: eight small products, one a week</h2><div style="font-size:15px"><b id="s2done">0</b> of 8 weeks complete</div></div>
+  <p class="lead">Each week is one full loop: a spec, two build sessions, a test session, then real users and a verdict. Each product adds one new skill. Day-by-day lessons are written when you reach this stage, from your Stage 1 results.</p>
+  <div class="cards" id="s2"></div>
+ </div>
+</section>
+
+<section class="band lessons stg" id="stage3" data-st="2" hidden>
+ <div class="wrap">
+  <div class="lhead"><h2>Stage 3: Product #1 in six two-week sprints</h2><div style="font-size:15px"><b id="s3done">0</b> of 6 sprints complete</div></div>
+  <p class="lead">One real product for real users, every role played by you. A sprint is complete when its deliverables and its gate are all ticked.</p>
+  <div class="cards" id="s3"></div>
+  <p class="hint" style="margin-top:16px">Your ticks save to your Claude account, privately, and follow you to other devices; this browser keeps a copy too. The <a href="https://claude.ai/artifact/LxhfaStGVJKPyEWpnaUiDW">PE Journey Tracker</a> sheet is still where to log hours and gates. <button class="reset" id="reset" type="button">Clear all ticks</button></p>
+ </div>
+</section>
+
+<style>
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.tr{border-top:4px solid var(--blue);padding-top:12px}
+.tr h3{margin-bottom:4px}
+.tr small{display:block;color:var(--mute);margin-bottom:8px;font-size:14px}
+.tr p{font-size:15px}
+.ba{margin-top:24px;padding:16px 18px;border-left:4px solid var(--blue);background:var(--panel);max-width:none}
+@media(max-width:900px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tracks{grid-template-columns:1fr}}
+</style>
+<section class="band extra" id="tracks" hidden>
+ <div class="wrap">
+  <h2>Four tracks close the gap between skill and getting hired</h2>
+  <p class="lead">They run beside every phase, about 2 of the 10–12 weekly hours.</p>
+  <div class="tracks">
+   <div class="tr"><h3>Market map</h3><small>From week 1</small><p>Save 20 real PE job descriptions, mark each skill have or gap, redo every 6 months.</p><p><b>Proof:</b> a gap list that shrinks.</p></div>
+   <div class="tr"><h3>English</h3><small>From week 1</small><p>Commits, PRs, specs and case studies in English; one 30-minute tech talk or podcast a week.</p><p><b>Proof:</b> case studies a native reader gets first time.</p></div>
+   <div class="tr"><h3>Fundamentals</h3><small>SQL and HTTP in Stage 1; the rest from Stage 2</small><p>SQL, HTTP and networking, 2 data-structure problems a week; system design from month 12.</p><p><b>Proof:</b> 2 mock technical interviews passed.</p></div>
+   <div class="tr"><h3>Outside validation</h3><small>From week 1</small><p>Monthly code review from a senior developer, one open-source PR merged by month 11, mock interviews before you apply.</p><p><b>Proof:</b> every gate signed off by someone else too.</p></div>
+  </div>
+  <p class="ba"><b>Every role is learned on its own first, then joined up:</b> Stage 1 teaches BA, Dev, QA and Product separately, with practice the same day and a weekend session that combines them. Stage 2 runs all four as one loop each week; Stage 3 runs them on one real product. The BA test throughout: someone else, or an AI agent, builds from your spec without asking a question.</p>
+ </div>
+</section>
+
+
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 48px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.path{border:1.5px solid var(--rule);border-radius:10px;padding:16px}
+.path.on{border:2px solid var(--line)}
+.path h3{margin-bottom:6px}
+.path p{font-size:15px;margin:0}
+@media(max-width:820px){.two,.paths{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mute)}}
+</style>
+<section class="band extra" id="how" hidden>
+ <div class="wrap two">
+  <div>
+   <h2>The same week, 104 times</h2>
+   <p class="lead">Consistency beats intensity: about 30% learning, 70% building.</p>
+   <table class="stack"><thead><tr><th>Slot</th><th>Time</th><th>What</th></tr></thead><tbody>
+    <tr><td data-l="Slot">Mon–Thu</td><td data-l="Time" class="n">1.5 h/day</td><td data-l="What">Learn one concept, use it the same day</td></tr>
+    <tr><td data-l="Slot">Fri</td><td data-l="Time" class="n">1 h</td><td data-l="What">Review the week's code without AI</td></tr>
+    <tr><td data-l="Slot">Sat or Sun</td><td data-l="Time" class="n">3–4 h</td><td data-l="What">20 min spec and acceptance criteria, then ship one feature or set of tests</td></tr>
+    <tr><td data-l="Slot">Sunday</td><td data-l="Time" class="n">15 min</td><td data-l="What">Log what shipped, what blocked you, next week's one goal</td></tr>
+   </tbody></table>
+  </div>
+  <div>
+   <h2>Quitting quietly in months 3–6 is the biggest risk</h2>
+   <p class="lead">Watch for these signals and act the same week.</p>
+   <table class="stack"><thead><tr><th>Signal</th><th>Response</th></tr></thead><tbody>
+    <tr><td data-l="Signal">Under 6 hours logged for 3 weeks</td><td data-l="Response">The budget is not real: re-plan Stage 1 at the hours you really have</td></tr>
+    <tr><td data-l="Signal">Can't fix your own bug without AI by month 6</td><td data-l="Response">4 weeks of small builds with AI switched off</td></tr>
+    <tr><td data-l="Signal">Courses finished, nothing deployed</td><td data-l="Response">Freeze learning; ship one ugly feature to real users this week</td></tr>
+    <tr><td data-l="Signal">No automation work at your job by month 6</td><td data-l="Response">Apply for automation roles elsewhere</td></tr>
+    <tr><td data-l="Signal">Product #1 has zero real users</td><td data-l="Response">5 user interviews before more code</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+ <div class="wrap paths">
+  <div class="path on"><h3>Conventional · this plan · 24 months</h3><p>Tester, automation, developer, then PE, keeping the job and income. Lowest risk; the risk is losing steam.</p></div>
+  <div class="path"><h3>High-risk · about 12 months</h3><p>Study full time, build 2–3 products with AI agents, apply straight to PE roles. Needs a year of savings and code you can defend live.</p></div>
+  <div class="path"><h3>Left-field · 9–12 months</h3><p>Quality engineer for AI-generated code: evals, acceptance criteria, agent output checks. Builds on testing skill; can still lead to PE.</p></div>
+ </div>
+</section>
+
+<style>
+.foot{border-top:2px solid var(--ink)}
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px 24px;margin:14px 0 20px;padding:0;list-style:none;font-size:15px}
+.stk b{display:block}
+.stk span{color:var(--mute)}
+</style>
+<section class="band extra foot" id="stack" hidden>
+ <div class="wrap">
+  <h2>One stack for all 24 months: TypeScript end to end</h2>
+  <ul class="stk">
+   <li><b>Language</b><span>JavaScript, then TypeScript</span></li>
+   <li><b>Testing</b><span>Playwright</span></li>
+   <li><b>App</b><span>React + Next.js</span></li>
+   <li><b>Data and auth</b><span>Postgres via Supabase</span></li>
+   <li><b>Deploy and CI</b><span>Vercel, GitHub Actions</span></li>
+   <li><b>Analytics, flags, errors</b><span>PostHog, Sentry</span></li>
+   <li><b>AI agent</b><span>Claude Code or Cursor</span></li>
+   <li><b>Product thinking</b><span>The Mom Test; Inspired</span></li>
+  </ul>
+ </div>
+</section>
+<footer class="band" style="padding-top:20px;border-top:1px solid var(--rule)">
+ <div class="wrap">
+  <p class="hint">Full plan: <a href="https://claude.ai/artifact/R9JhUSE4Gt73krF56bGfZD">Roadmap: Manual Tester to Product Engineer</a> (doc) · Progress: <a href="https://claude.ai/artifact/LxhfaStGVJKPyEWpnaUiDW">PE Journey Tracker</a> (sheet). Role definition from <a href="https://www.product.engineer/manifesto">product.engineer</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const S1W=["How each role thinks","Data and requirements","Flows, the web and finding bugs","Data models, test plans, shipping","Types, async, interviews, automation strategy","APIs end to end","Data and SQL","UI automation","Pipelines and quality beyond features","Stage 1 gate"];
+// [role, title, learn, done when, [[role, exercise], ...]]
+const S1=[
+ ["Dev","JavaScript basics: values, types, conditions","javascript.info, Fundamentals 2.1–2.10","grade.js labels every test input correctly",[["Dev","Install Node, VS Code and Git; create the pe-journey repo with a one-line README; push"],["Dev","Predict, then check, typeof for 42, \"42\", true, null, undefined, [] and {}; note what surprised you"],["Dev","grade.js turns a pass rate into Good (90+), Needs work (70–89) or Critical (below 70)"],["Dev","Inputs -5, 101 and \"abc\" print \"Invalid input\""]]],
+ ["Dev","Loops and functions","javascript.info 2.13–2.16","summary() and passRate() pass 4 test arrays",[["Dev","Print 1–20 with for, then while, then only even numbers"],["Dev","summary(results) counts pass, fail and skip"],["Dev","passRate(results) leaves skips out; an empty array gives 0, not NaN"],["Dev","No AI: rewrite summary() from a blank file in under 10 minutes"]]],
+ ["BA","What a BA does; problem statements","Any intro to business analysis; The Mom Test, chapter 1","One problem statement backed by a real interview",[["BA","In your own words: who a BA serves and the 3 things a BA hands to developers and testers"],["BA","Interview one tester for 15 minutes on how they track a test run; ask about past behaviour, not opinions"],["BA","Problem statement: who, what hurts, how often, what it costs"],["BA","Mark every line of your notes F (fact) or O (opinion)"]]],
+ ["QA","Test design: partitions and boundaries","ISTQB Foundation syllabus, chapter 4 (equivalence partitioning, boundary values)","A test table for grade.js covering every partition and boundary",[["QA","Write 3 test cases for grade.js with id, precondition, steps, expected result"],["QA","List the partitions of the input: valid ranges, too low, too high, not a number"],["QA","List the boundary values: 0, 69.9, 70, 89.9, 90, 100, -0.1, 100.1"],["QA","Run them all against grade.js; log every bug you find"]]],
+ ["Combine","One rule from spec to code to test","Your notes from sessions 1–4","One rule traced from criterion to code to test result",[["BA","Write the status rule as 3 Given / When / Then criteria"],["Dev","Make grade.js match the criteria exactly"],["QA","Traceability table: criterion, test cases, result"],["Career","5-line English note on the week; log your hours"]]],
+ ["Dev","Arrays and objects","javascript.info 4.1–4.4 and 5.5","10 test cases filtered, sorted and counted",[["Dev","Make 10 test-case objects {id, title, status, priority}; show them with console.table"],["Dev","filter failed High-priority cases and map them to titles"],["Dev","Sort by priority (High, Medium, Low), then by id"],["Dev","Count cases per status with reduce"]]],
+ ["Dev","JSON and files in Node","javascript.info 5.12; Node fs docs","A report script reads cases.json",[["Dev","Read and parse cases.json with fs.readFileSync; print the count"],["Dev","Print a summary: count per status and pass rate"],["Dev","Broken JSON gives a friendly message (try/catch), not a crash"],["Dev","Save cases-out.json and add it to .gitignore"]]],
+ ["BA","User stories and acceptance criteria","INVEST; Given / When / Then (Gherkin basics)","5 stories that pass INVEST",[["BA","Write 5 user stories for a test-run tracker: As a…, I want…, so that…"],["BA","Check each against INVEST; split any that is too big"],["BA","3 Given / When / Then criteria for the top story, one of them an error case"],["BA","Ask a tester to rank the 5 stories; record the order and why"]]],
+ ["QA","Decision tables and state transitions","ISTQB Foundation syllabus, chapter 4","Test cases derived from both techniques",[["QA","Decision table for \"can a run be closed?\" (all executed? blockers open?)"],["QA","One test case per rule column"],["QA","State diagram of a test case: not run, pass, fail, retest, closed"],["QA","Find one invalid transition and write a test for it"]]],
+ ["Combine","A story from spec to verified code","Week 2 stories and tables","The top story built and verified",[["BA","Take the top-ranked story and its criteria"],["Dev","Build it into the report script"],["QA","Run the decision-table tests; log the results"],["Career","Save 5 product engineer job descriptions in market-map.md"]]],
+ ["Dev","Git workflow","GitHub flow guide","A PR merged with a clear English description",[["Dev","Branch, change, commit with clear messages"],["Dev","Open a PR to yourself: what, why, how to test"],["Dev","Create a merge conflict on purpose and resolve it"],["Dev","Explain add, commit, push and pull in notes.md without looking"]]],
+ ["Dev","DOM and events","javascript.info, Document 1.1–1.4 and UI events 2.1","Add, delete and Enter work on a page",[["Dev","Change a heading's text from JavaScript"],["Dev","A click or Enter adds the input's value as a list item"],["Dev","Each item deletes through one list listener (event delegation)"],["Dev","Live pass and fail counts"]]],
+ ["BA","Process and user flows","Swimlane diagrams; BPMN basics","As-is and to-be flows of tracking a test run",[["BA","As-is flow from your week-1 interview, 5–8 steps"],["BA","Mark the waits, handoffs and rework on it"],["BA","To-be flow with your tool; circle what disappears"],["BA","Redraw it as swimlanes: tester and lead"]]],
+ ["QA","Exploratory testing and bug reports","Session-based exploratory testing; charters","3 bug reports a developer can reproduce",[["QA","Write a 30-minute charter for your page"],["QA","Run it, taking time-stamped notes"],["QA","3 bug reports: steps, expected, actual, severity, priority"],["QA","Explain severity versus priority with one example"]]],
+ ["Combine","Level check, no AI (3 h)","Nothing: this is a test","Checklist page built from blank; level recorded",[["Dev","From a blank file, no AI: add a test case, toggle pass or fail, live counts"],["Dev","The list survives a reload"],["QA","Run your week-2 tests and your charter against it"],["Career","Note time taken and every lookup; record level A, B or C"]]],
+ ["Dev","Forms, validation, saving data","javascript.info, Forms 4.1–4.3; localStorage","Validation and storage hold under edge cases",[["Dev","Form submit with preventDefault"],["Dev","Required, trimmed, at most 80 characters, with an inline error"],["Dev","Save to localStorage on every change; load on start"],["Dev","Invalid JSON in storage does not crash the page"]]],
+ ["Dev","Debugging and deploying","Chrome DevTools docs; GitHub Pages or Netlify quickstart","Live URL; 3 planted bugs found with breakpoints",[["Dev","Plant 3 bugs (misspelt variable, off-by-one, = for ===); find each with a breakpoint"],["Dev","Deploy to GitHub Pages or Netlify; add the URL to the README"],["Dev","Fix one problem you see on your phone; confirm the live site updates"]]],
+ ["BA","Data modelling","Entities, attributes, relationships; ERD basics","Data dictionary and ERD for the tracker",[["BA","Entities: TestRun, TestCase, Result, User"],["BA","Data dictionary: type, allowed values and required flag for each field"],["BA","ERD with the one-to-many relationships"],["BA","Express one business rule as a data constraint"]]],
+ ["QA","Test planning and risk","Risk-based testing; a one-page test plan","A one-page test plan",[["QA","Scope: in and out"],["QA","Risks scored likelihood × impact; keep the top 5"],["QA","An approach per risk: manual, automated or exploratory"],["QA","Entry and exit criteria"]]],
+ ["Combine","Real users (3 h)","The Mom Test, chapter 2","2 users tried the live tool; one fix shipped",[["BA","3 user tasks taken from your stories"],["Product","Time 2 colleagues doing them, against your week-1 baseline"],["QA","Log every confusion as an issue with a severity"],["Dev","Fix the worst one and redeploy"],["Product","Verdict Hit / Miss / Inconclusive, decision keep / change / kill"]]],
+ ["Dev","TypeScript basics","TypeScript Handbook: The Basics, Everyday Types","npx tsc compiles with no errors",[["Dev","Install TypeScript and run npx tsc --init"],["Dev","A TestCase type whose status is \"pass\" | \"fail\" | \"skip\""],["Dev","Rewrite summary() in TypeScript; no compiler errors"],["Dev","Pass a wrong status on purpose; explain the error in your own words"]]],
+ ["Dev","async / await","javascript.info 11.1–11.3 and 11.8","Sequential and parallel runs timed",[["Dev","wait(ms) returns a Promise"],["Dev","3 calls in a row, then with Promise.all; time both"],["Dev","One call rejects; handle it with try/catch"]]],
+ ["BA","Elicitation","The Mom Test, chapters 2–3; observation","2 interviews with no leading questions",[["BA","Write 5 questions about past behaviour; cut any leading ones"],["BA","Interview 2 people about reporting test status to leads or clients"],["BA","3 pains, each with a quote and how often it happens"],["BA","One assumption you now doubt, and why"]]],
+ ["QA","Automation strategy","The test pyramid; what not to automate","Automation candidates ranked",[["QA","Draw the pyramid for your tool: unit, API and UI tests"],["QA","Score 15 manual tests on frequency, stability and risk"],["QA","Pick the top 5 to automate and say why"],["QA","3 unit tests for summary() with node:test"]]],
+ ["Combine","Spec a new tool","Week 5 interview notes","SPEC.md a colleague reads with no questions",[["BA","SPEC.md: problem, user, flow, 3–5 criteria, out of scope"],["Product","One metric with baseline and target"],["QA","Review the criteria for testability; rewrite the vague ones"],["Career","5 more job descriptions (10 in total)"]]],
+ ["Dev","HTTP and REST","MDN: An overview of HTTP","5 status codes explained with real requests",[["Dev","Watch requests in DevTools Network on a site you use"],["Dev","Explain GET, POST, PUT, DELETE and 200, 201, 400, 401, 404, 500 in your words"],["Dev","Call a public test API (JSONPlaceholder) with fetch from Node"]]],
+ ["Dev","Build a tiny API","Express \"Hello world\" and routing guides","GET and POST endpoints work locally",[["Dev","Express server with GET /cases and POST /cases"],["Dev","Validate the POST body; return 400 with a message"],["Dev","Persist to a JSON file"],["Dev","Try it with curl or Postman"]]],
+ ["BA","API contracts","OpenAPI basics","The contract is written before the code changes",[["BA","Contract for /cases: fields, types, errors"],["BA","Error catalogue: code, message, when it happens"],["BA","A change request adds owner; update the contract first"]]],
+ ["QA","API testing","Playwright request testing, or Postman","6 API tests pass",[["QA","Happy-path GET and POST"],["QA","400 for a missing title and for a bad status"],["QA","Boundary: an 80- and an 81-character title"],["QA","Responses match the contract"]]],
+ ["Combine","Contract, code, tests for one change","Week 6 contract","The owner field shipped with tests",[["BA","Final contract for owner"],["Dev","Implement it"],["QA","Update the API tests; all green"],["Career","5-line English note; log your hours"]]],
+ ["Dev","SQL basics","SQLBolt lessons 1–6, using SQLite","10 queries on a results table",[["Dev","Create a results table and insert 30 rows"],["Dev","SELECT with WHERE, ORDER BY and LIMIT"],["Dev","COUNT and AVG"]]],
+ ["Dev","Joins and grouping","SQLBolt lessons 6–12","Pass rate per module and per owner",[["Dev","Join cases to runs"],["Dev","GROUP BY module with its pass rate"],["Dev","HAVING: modules under 80%"]]],
+ ["Product","Metrics that matter","North star and input metrics; leading and lagging indicators","A metric tree for the tracker",[["Product","A north star for the tracker, and why"],["Product","3 input metrics that move it"],["Product","Each with formula, source and baseline"],["Product","One vanity metric you will not use, and why"]]],
+ ["QA","Testing with data","Test data management; checking database state","Tests check the data, not just the screen",[["QA","A seed script for repeatable test data"],["QA","After an API POST, check the row with SQL"],["QA","Hunt for one data-integrity bug: nulls or duplicates"]]],
+ ["Combine","Answer business questions with data","Week 7 queries","3 questions answered and checked",[["BA","Get 3 questions about test results from a lead"],["Dev","Answer each with SQL"],["QA","Check each answer by hand on a small sample"],["Product","One decision the lead could make from them"]]],
+ ["Dev","Playwright: setup and locators","playwright.dev: Installation, Writing tests, Locators","2 tests pass on your page",[["Dev","npm init playwright@latest; comment every line of the example test"],["Dev","Test the heading by role; test that adding an item shows it"],["Dev","Add data-testid to 2 elements"]]],
+ ["Dev","Assertions and page objects","playwright.dev: Assertions, Page object models","5 tests run through a page object",[["Dev","Tests for reload persistence and empty input"],["Dev","Use toHaveText, toHaveCount and toBeVisible"],["Dev","A ChecklistPage class; no locator left inside a test"]]],
+ ["BA","Prioritising and tracing","MoSCoW; RICE scoring","Backlog ranked and traced",[["BA","A backlog of 8 items sorted with MoSCoW"],["BA","RICE scores for the top 4"],["BA","Traceability matrix: story, criteria, tests"]]],
+ ["QA","Fixtures, hooks, flaky tests","playwright.dev: Fixtures; Auto-waiting","The suite passes 3 repeats in a row",[["QA","Clean state in beforeEach"],["QA","Run with --repeat-each=3 and in parallel"],["QA","Make a test flaky on purpose with a timing wait, then fix it with a web-first assertion"]]],
+ ["Combine","Automate the top risks","Week 4 risk list","The top 5 risks covered by tests",[["QA","Map each risk to its tests; find the gaps"],["Dev","Write the missing tests"],["BA","Update the traceability matrix"],["Career","5 more job descriptions (15 in total)"]]],
+ ["Dev","CI with GitHub Actions","GitHub Actions quickstart; playwright.dev: CI","A green check on every push",[["Dev","The workflow runs unit and Playwright tests"],["Dev","Upload the HTML report as an artifact"],["Dev","A failing test on a branch turns the check red"]]],
+ ["Dev","React basics","react.dev: Tutorial: Tic-Tac-Toe, then Thinking in React","The checklist rebuilt as components",[["Dev","Components: App, List, Item"],["Dev","State with useState"],["Dev","Props and events between components"]]],
+ ["BA","Non-functional requirements","Performance, accessibility and security requirement types","5 measurable non-functional requirements",[["BA","A page-load target"],["BA","An accessibility target (WCAG AA)"],["BA","Input and secrets rules for security"],["BA","Make each one measurable"]]],
+ ["QA","Accessibility and performance testing","axe and Lighthouse docs","The non-functional requirements checked with tools",[["QA","Run Lighthouse and record the scores"],["QA","Run axe and fix 2 issues"],["QA","Walk the whole page with the keyboard only"]]],
+ ["Combine","A quality gate in CI","Week 9 notes","CI blocks a broken build and an accessibility regression",[["Dev","Add an axe check to the Playwright tests"],["QA","Break accessibility on a branch; CI goes red"],["BA","Link the non-functional requirements to tests in the matrix"],["Career","5-line English note; log your hours"]]],
+ ["Dev","Dev gate: build from blank, no AI","Nothing: this is a test","A working tool in 90 minutes without AI",[["Dev","Given a short spec for a bug-counter page (add, filter, counts), build it without AI in 90 minutes"],["Dev","3 unit tests pass"],["Dev","Explain every line to someone else, or record yourself doing it"]]],
+ ["BA","BA gate: a spec someone else builds","Nothing: this is a test","Someone builds from your spec with no questions",[["BA","Write SPEC.md for a small new tool"],["BA","Give it to a colleague or an AI agent to build"],["BA","Count the clarifying questions; the target is zero"]]],
+ ["QA","QA gate: an unknown page in one day","Nothing: this is a test","Test plan and 5 automated tests on a page you have not seen",[["QA","Pick a page on a public demo app"],["QA","Write a one-page test plan"],["QA","5 meaningful end-to-end tests running in CI"]]],
+ ["Product","Product gate: measure and decide","Your metric tree","A verdict made from real data",[["Product","Collect one tool's metric from its users"],["Product","Write the verdict and decision"],["Product","A one-page case study: problem, action, result, learning"]]],
+ ["Combine","Stage 1 review","Everything above","Results sent to plan Stage 2",[["Career","Rate yourself 1–5 as BA, Dev, QA and Product, each with evidence"],["Career","5 more job descriptions (20 in total); rank your top 5 gaps"],["Career","Total your hours"],["Career","Send these results to Claude to tune Stage 2"]]]
+];
+const JI="https://javascript.info/",PW="https://playwright.dev/docs/",ISTQB=["ISTQB Foundation syllabus (CTFL v4)","https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/"],MOM=["The Mom Test","https://www.momtestbook.com/"],GH=["Gherkin reference (Given / When / Then)","https://cucumber.io/docs/gherkin/reference/"],PYR=["The practical test pyramid","https://martinfowler.com/articles/practical-test-pyramid.html"],NS=["North Star Playbook","https://amplitude.com/books/north-star"],OAS=["OpenAPI: getting started","https://learn.openapis.org/"],PAPI=["Playwright API testing",PW+"api-testing"],A11Y=["Playwright accessibility testing",PW+"accessibility-testing"],PCI=["Playwright on CI",PW+"ci-intro"],AGG=["SQLBolt: aggregates","https://sqlbolt.com/lesson/select_queries_with_aggregates"],LS=["localStorage",JI+"localstorage"];
+const REF=[
+ [["Variables",JI+"variables"],["Data types",JI+"types"],["Conditional branching",JI+"ifelse"]],
+ [["Loops",JI+"while-for"],["Functions",JI+"function-basics"]],
+ [["IIBA: new to business analysis","https://www.iiba.org/career-resources/new-to-business-analysis/"],MOM],
+ [ISTQB],
+ [GH],
+ [["Objects",JI+"object"],["Array methods",JI+"array-methods"]],
+ [["JSON methods",JI+"json"],["Node.js fs module","https://nodejs.org/api/fs.html"]],
+ [["INVEST (Agile Alliance)","https://www.agilealliance.org/glossary/invest/"],GH],
+ [ISTQB],
+ [GH,["Array methods",JI+"array-methods"]],
+ [["GitHub flow","https://docs.github.com/en/get-started/using-github/github-flow"],["Resolving a merge conflict","https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line"]],
+ [["DOM tree",JI+"dom-nodes"],["Browser events",JI+"introduction-browser-events"],["Event delegation",JI+"event-delegation"]],
+ [["BPMN (official resource)","https://www.bpmn.org/"]],
+ [["Exploratory testing (Atlassian)","https://www.atlassian.com/continuous-delivery/software-testing/exploratory-testing"]],
+ [LS,["Browser events",JI+"introduction-browser-events"]],
+ [["Form properties",JI+"form-elements"],["Form submit",JI+"forms-submit"],LS],
+ [["Debug JavaScript in Chrome DevTools","https://developer.chrome.com/docs/devtools/javascript"],["GitHub Pages quickstart","https://docs.github.com/en/pages/quickstart"]],
+ [["What is an ER diagram (Lucid)","https://lucid.co/diagram/erd/tutorial"]],
+ [ISTQB],
+ [MOM],
+ [["TypeScript: the basics","https://www.typescriptlang.org/docs/handbook/2/basic-types.html"],["Everyday types","https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"]],
+ [["Promise",JI+"promise-basics"],["async / await",JI+"async-await"]],
+ [MOM],
+ [PYR,["Node.js test runner","https://nodejs.org/api/test.html"]],
+ [GH,NS],
+ [["MDN: overview of HTTP","https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"],["MDN: status codes","https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"],["JSONPlaceholder","https://jsonplaceholder.typicode.com/"]],
+ [["Express: hello world","https://expressjs.com/en/starter/hello-world.html"],["Express routing","https://expressjs.com/en/guide/routing.html"]],
+ [OAS],
+ [PAPI],
+ [OAS,PAPI],
+ [["SQLBolt lesson 1","https://sqlbolt.com/lesson/select_queries_introduction"]],
+ [["SQLBolt: joins","https://sqlbolt.com/lesson/select_queries_with_joins"],AGG],
+ [NS],
+ [PYR,PAPI],
+ [AGG],
+ [["Playwright installation",PW+"intro"],["Locators",PW+"locators"]],
+ [["Assertions",PW+"test-assertions"],["Page object models",PW+"pom"]],
+ [["MoSCoW prioritisation","https://www.agilebusiness.org/dsdm-project-framework/moscow-prioririsation.html"],["RICE scoring","https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"]],
+ [["Fixtures",PW+"test-fixtures"],["Auto-waiting",PW+"actionability"]],
+ [PYR],
+ [["GitHub Actions quickstart","https://docs.github.com/en/actions/writing-workflows/quickstart"],PCI],
+ [["React tutorial","https://react.dev/learn/tutorial-tic-tac-toe"],["Thinking in React","https://react.dev/learn/thinking-in-react"]],
+ [["WCAG 2.2 quick reference","https://www.w3.org/WAI/WCAG22/quickref/"],["OWASP Top 10","https://owasp.org/www-project-top-ten/"]],
+ [["Lighthouse overview","https://developer.chrome.com/docs/lighthouse/overview"],A11Y],
+ [A11Y,PCI],
+ [["JavaScript.info (only if stuck, after the 90 minutes)",JI]],
+ [GH],
+ [ISTQB,["Playwright docs",PW+"intro"]],
+ [NS],
+ [["product.engineer job board","https://www.product.engineer/jobs"]]
+];
+// Stage 2: [problem, users, new skill, {BA,Dev,QA,Product}]
+const S2=[
+ ["Bug-report formatter","Testers","String handling, the clipboard",{BA:"Spec with criteria, from 2 testers' real bug notes",Dev:"A page that turns raw notes into a formatted bug report, with a Copy button",QA:"8 test cases including messy inputs; 3 Playwright tests",Product:"Minutes saved per report with 2 testers; verdict"}],
+ ["Release checklist in React","A team lead","React state and components",{BA:"Checklist steps and who owns each",Dev:"A React app that saves progress per release",QA:"Component and end-to-end tests",Product:"Missed steps before vs after on one real release; verdict"}],
+ ["Timesheet hours summariser","Project managers","Parsing CSV in Node",{BA:"Rules for rounding, projects and missing days",Dev:"Summarise a timesheet CSV export by project and person",QA:"Data-driven tests with bad and empty rows",Product:"Minutes saved per month-end; verdict"}],
+ ["Defect stats API","A QA lead","SQLite behind a small API",{BA:"3 questions the lead needs answered and their definitions",Dev:"API endpoints that return the stats",QA:"API tests plus SQL checks of the numbers",Product:"A decision the lead made from it; verdict"}],
+ ["Standup notes with login","Your team","Next.js, Supabase, authentication",{BA:"Roles and permissions: who can see and edit what",Dev:"Sign in, create and list notes",QA:"Access tests: nobody can read another person's notes",Product:"Daily active users over 5 days; verdict"}],
+ ["Chatbot answer checker","A chatbot team","Calling an AI API; evaluations",{BA:"A rubric for a good answer, agreed with the team",Dev:"A script that runs 20 prompts and scores the answers",QA:"A golden set and a regression run after a change",Product:"Regressions caught before release; verdict"}],
+ ["Improve the strongest loop","Users of your best tool so far","Iterating on feedback",{BA:"Re-interview 2 users; one change request with criteria",Dev:"Build the top request",QA:"The full regression suite green in CI",Product:"A second verdict on the same metric"}],
+ ["Stage 2 gate: one loop alone in one week","A new small problem of your choice","Doing every role without help",{BA:"Spec reviewed by someone else: no questions",Dev:"Built and deployed in 2 sessions",QA:"Criteria traced to passing tests in CI",Product:"Verdict with data; outside reviewer signs off"}]
+];
+// Stage 3: [sprint, goal, [deliverables], gate]
+const S3=[
+ ["Discovery and spec","Know the problem is real before writing code",["Interview 5 potential users; evidence of the problem","SPEC.md with flows, data model, criteria and non-functional requirements","Metric tree with baselines"],"An AI agent or colleague builds one slice from the spec with no questions"],
+ ["Walking skeleton","Everything connected end to end, however thin",["Next.js and Supabase app with sign-in","Deployed on Vercel with CI running tests","First end-to-end test on the real login"],"A real user signs in on production"],
+ ["Core feature","The one job users need, done well",["The core feature built to its criteria","Unit, API and end-to-end tests traced to criteria","Accessibility and performance checks in CI"],"Every criterion traced to a passing test"],
+ ["Real users","10 people using it",["Onboard 10 users","PostHog analytics on the key funnel","Weekly bug triage by severity"],"10 active users and the metric instrumented"],
+ ["Iterate","Change one thing and prove its effect",["One experiment behind a feature flag","Before-and-after numbers","Decision to keep, change or remove it"],"A Hit / Miss / Inconclusive verdict backed by data"],
+ ["Harden and review","Ready to show anyone",["Security basics: secrets, input validation, access rules","Senior developer code review, findings fixed","Case study #1 written"],"A colleague files a real bug; you fix it alone and ship it the same day"]
+];
+// Stations: [name, end month, label, goal, [[heading,[items]]], exit, checked, note]
+const P=[
+ ["Stage 1: Foundations",2.3,"Weeks 1–10","Learn each role on its own, practising every lesson the same day.",[["Dev","JavaScript, TypeScript, Git, the DOM, async, HTTP and APIs, SQL, Playwright, CI, React basics"],["BA","Problem statements, user stories and criteria, flows, data models, elicitation, API contracts, prioritising, non-functional requirements"],["QA","Partitions and boundaries, decision tables, exploratory testing, test plans, automation strategy, API and data testing, accessibility and performance"],["Product","Metrics, baselines, verdicts"]],"Four role gates in week 10: build from blank without AI; a spec someone builds with no questions; test plan and 5 automated tests on an unknown page in a day; a verdict from real data.","Checked by: a senior developer for Dev and QA; the builder of your spec for BA","Each week: 2 Dev sessions, 1 BA, 1 QA, then a weekend session that combines them."],
+ ["Stage 2: Small practices",4.2,"Weeks 11–18","Eight small products, one a week, each a full loop through every role.",[["Each week","A spec (BA), two build sessions (Dev), a test session (QA), then ship to real users and a verdict (Product)"],["New skill each week","Clipboard, React, CSV parsing, SQL behind an API, Next.js with login, AI evaluation"]],"Week 18: a full loop on a new problem, alone, in one week, signed off by an outside reviewer.","Checked by: an outside reviewer",""],
+ ["Stage 3: Larger project",7,"Weeks 19–30","Product #1: one real product, end to end, in six two-week sprints.",[["Sprints","Discovery and spec, walking skeleton, core feature, real users, iterate, harden and review"],["Stack","Next.js, Supabase, Playwright, GitHub Actions, Vercel, PostHog"]],"A colleague files a real bug; you fix it alone and ship the same day. 10 active users and a verdict backed by data.","Checked by: a senior developer · usage data",""],
+ ["Stage 4: Ship and operate",11,"Months 8–11","Get changes to users safely and see what they actually do.",[["Learn","Feature flags in depth, Sentry errors, logs, rollbacks, cloud cost; agent discipline: rules files, bounded tasks, quality gates"],["Build","3 experiments on Product #1 with written verdicts; one open-source pull request merged"],["At work","Own automation or a small feature in a real team"]],"A bad deploy caught by monitoring and rolled back by you within 15 minutes.","Checked by: an incident note · a project maintainer",""],
+ ["Stage 5: Own the problem",18,"Months 12–18","Decide what is worth building, with evidence.",[["Learn","Jobs to Be Done, assumption mapping, system design basics"],["At work","Be a developer or automation QA inside a product team; own one feature from problem to measured result"]],"One feature with the problem evidence, the metric set before building and the measured result, including something you cut.","Checked by: a product lead","As a PM you already hold much of this."],
+ ["Stage 6: Switch",24,"Months 19–24","Turn the work into an offer.",[["Build","3–5 one-page case studies; Product #1 still live"],["Apply","Product companies and startups, for product-team developer roles with feature ownership; PE roles too"]],"An offer for a product-team developer role with feature ownership; 2 mock technical interviews passed first.","Checked by: an employer · interviewers","The product engineer title is the year 3–4 step."]
+];
+const RO=["BA","Dev","QA","Product"];
+const FI=["All","Dev","BA","QA","Product","Combine"];
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const mon=d=>["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+const dfmt=d=>`${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]} ${d.getDate()} ${mon(d)}`;
+const ymd=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const short=n=>n.includes(": ")?n.split(": ")[1]:n;
+const frac=m=>Math.max(0,Math.min(1,m/24));
+let ft=0,sel=0,role="All",here="",lock=false;const tcol=new Set();
+const svg=document.getElementById("svg"),box=document.getElementById("map");
+const UP=[true,false,false,true,true,false],AN=["start","end","start","end","end","end"];
+function draw(){
+ const W=box.clientWidth,H=box.clientHeight;let o="";
+ if(W>=560){
+  const L=20,R=20,y=H/2,X=f=>L+f*(W-L-R);
+  o+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>`;
+  o+=`<line x1="${L}" y1="${y}" x2="${X(ft)}" y2="${y}" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>`;
+  [6,12,18].forEach(m=>{const x=X(frac(m));o+=`<line x1="${x}" y1="${H-26}" x2="${x}" y2="${H-6}" stroke="var(--rule)"/><text x="${x+4}" y="${H-8}" font-size="13" fill="var(--mute)">Month ${m}</text>`});
+  const tx=X(ft);o+=`<line x1="${tx}" y1="${y}" x2="${tx}" y2="${y+64}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${tx}" y="${y+80}" font-size="14" font-weight="600" fill="var(--ink)">You are here</text>`;
+  P.forEach((p,i)=>{const x=X(frac(p[1])),on=i===sel,yn=UP[i]?y-24:y+32,yd=UP[i]?y-42:y+50;
+   o+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${esc(p[0])}"><circle cx="${x}" cy="${y}" r="13" fill="${on?"var(--line)":"var(--bg)"}" stroke="var(--ink)" stroke-width="3.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${on?"#fff":"var(--ink)"}" style="stroke:none">${i+1}</text><text x="${x}" y="${yn}" text-anchor="${AN[i]}" font-size="15" font-weight="600" fill="var(--ink)">${esc(short(p[0]))}</text><text x="${x}" y="${yd}" text-anchor="${AN[i]}" font-size="13" fill="var(--mute)">${esc(p[2])}</text></g>`});
+ }else{
+  const T=40,B=24,x=34,Y=f=>T+f*(H-T-B),ty=Y(ft);
+  o+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${H-B}" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/><line x1="${x}" y1="${T}" x2="${x}" y2="${ty}" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><text x="${x+22}" y="${ty-8}" font-size="14" font-weight="600" fill="var(--ink)">You are here</text>`;
+  let last=ty-8;
+  P.forEach((p,i)=>{const yy=Y(frac(p[1])),on=i===sel,ly=Math.max(yy+5,last+46);last=ly;
+   o+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${esc(p[0])}"><circle cx="${x}" cy="${yy}" r="13" fill="${on?"var(--line)":"var(--bg)"}" stroke="var(--ink)" stroke-width="3.5"/><text x="${x}" y="${yy+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${on?"#fff":"var(--ink)"}" style="stroke:none">${i+1}</text>${ly-yy>8?`<line x1="${x+14}" y1="${yy}" x2="${x+20}" y2="${ly-5}" stroke="var(--rule)"/>`:""}<text x="${x+22}" y="${ly}" font-size="15" font-weight="600" fill="var(--ink)">${esc(short(p[0]))}</text><text x="${x+22}" y="${ly+17}" font-size="13" fill="var(--mute)">${esc(p[2])}</text></g>`});
+ }
+ svg.innerHTML=o;tline();
+}
+const mapRO=new ResizeObserver(draw);mapRO.observe(box);
+function show(i){
+ const g=i==="g";sel=g?-1:i;
+ document.querySelectorAll(".extra").forEach(el=>{el.hidden=!g});
+ if(g){document.querySelectorAll(".stg").forEach(el=>{el.hidden=true});draw();return}
+ document.querySelectorAll(".stg").forEach(el=>{el.hidden=+el.dataset.st!==i});
+ draw();
+}
+const pick=e=>{const g=e.target.closest("[data-i]");if(g)show(g.dataset.i==="g"?"g":+g.dataset.i)};
+svg.addEventListener("click",pick);
+svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+
+const KEY="pe-roadmap-v3";let st={ex:{},stamp:{},s2:{},s3:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o==="object")st={ex:o.ex||{},stamp:o.stamp||{},s2:o.s2||{},s3:o.s3||{},t:o.t||0}}catch(e){}
+let dbRef=null,busy=false,pend=false,remoteReady=false,tmr=0;
+const sync=(t,ok)=>{const el=document.getElementById("sync");if(el){el.textContent=t;el.dataset.ok=ok?"1":""}};
+const hm=()=>{const d=new Date();return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")};
+const hasData=()=>[st.ex,st.s2,st.s3].some(o=>Object.keys(o||{}).length);
+const copyIn=r=>{st={ex:JSON.parse(JSON.stringify(r.ex||{})),stamp:{...(r.stamp||{})},s2:{...(r.s2||{})},s3:{...(r.s3||{})},t:r.t||0};try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pushRemote=async()=>{if(!dbRef||!remoteReady)return;if(busy){pend=true;return}busy=true;pend=false;sync("Saving…",true);try{await dbRef.set(JSON.parse(JSON.stringify(st)));sync("Saved to your account at "+hm(),true)}catch(e){sync("Couldn't save to your account just now; kept in this browser",false)}busy=false;if(pend)pushRemote()};
+const save=()=>{st.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}clearTimeout(tmr);if(dbRef)sync("Saving…",true);tmr=setTimeout(pushRemote,600)};
+const lid=i=>"L"+String(i+1).padStart(2,"0");
+const lDone=i=>(st.ex[lid(i)]||[]).length===S1[i][4].length;
+const s2Done=w=>RO.every(r=>st.s2[`W${w}-${r}`]);
+const s3Done=k=>S3[k][2].every((_,j)=>st.s3[`S${k}-${j}`])&&st.s3[`S${k}-g`];
+let open=new Set(),xClosed=new Set();
+function stage1(){
+ document.getElementById("filter").innerHTML=FI.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===role}">${f==="All"?"All roles":f}</button>`).join("");
+ let html="";
+ for(let w=0;w<10;w++){
+  const rows=[];
+  for(let j=0;j<5;j++){const i=w*5+j,L=S1[i];if(role!=="All"&&L[0]!==role)continue;
+   const k=lid(i),got=st.ex[k]||[],ok=lDone(i),sp=st.stamp[k];
+   rows.push(`<li class="${ok?"ok":""}"><details data-k="${k}" ${open.has(k)?"open":""}><summary><span class="dot" aria-hidden="true">${ok?"✓":""}</span><span class="d">L${i+1}</span><span class="t"><i class="role r-${esc(L[0])}">${esc(L[0])}</i> ${esc(L[1])}</span><span class="n">${got.length}/${L[4].length} <i class="chev" aria-hidden="true">▾</i></span><span class="w">Done when: ${esc(L[3])}</span>${ok?`<span class="s">Passed${sp?" "+esc(dfmt(pd(sp))):""}</span>`:""}</summary><p class="refs">Learn: ${esc(L[2])}<br>Links: ${REF[i].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p><details class="exd" data-xk="${k}" ${xClosed.has(k)?"":"open"}><summary>Exercises <span class="xc">${got.length}/${L[4].length} done</span> <i class="chev" aria-hidden="true">▾</i><button type="button" class="xall" data-all>${got.length===L[4].length?"Deselect all":"Select all"}</button></summary><ol class="xs">${L[4].map((x,n)=>`<li><label><input type="checkbox" data-k="${k}" data-x="${n}" ${got.includes(n)?"checked":""}><span><i class="role r-${esc(x[0])}">${esc(x[0])}</i> ${esc(x[1])}</span></label></li>`).join("")}</ol></details></details></li>`)}
+  const ix=[0,1,2,3,4].map(j=>w*5+j),wd=ix.filter(lDone).length,wxt=ix.reduce((a,q)=>a+S1[q][4].length,0),wxd=ix.reduce((a,q)=>a+(st.ex[lid(q)]||[]).length,0);
+  if(rows.length)html+=`<details class="card wk ${wd===5?"ok":""}" id="wk${w}" data-k="wk${w}" ${open.has("wk"+w)?"open":""}><summary><h3>Week ${w+1}: ${esc(S1W[w])}</h3><span class="n">${wxd}/${wxt} <i class="chev" aria-hidden="true">▾</i></span><p class="meta">Lessons ${w*5+1}–${w*5+5} · ${wd}/5 passed</p></summary><ul class="ls">${rows.join("")}</ul></details>`;
+ }
+ document.getElementById("weeks").innerHTML=html||`<p class="empty">No lessons for this role.</p>`;
+}
+function stage2(){
+ document.getElementById("s2").innerHTML=S2.map((w,n)=>{const rs=role==="All"||role==="Combine"?RO:RO.filter(r=>r===role);const dn=RO.filter(r=>st.s2[`W${n}-${r}`]).length;return `<details class="card ${s2Done(n)?"ok":""}" data-k="W${n}" ${open.has("W"+n)?"open":""}><summary><h3>Week ${n+11}: ${esc(w[0])}</h3><span class="n">${dn}/4 <i class="chev" aria-hidden="true">▾</i></span><p class="meta">For ${esc(w[1])} · new skill: ${esc(w[2])}</p></summary><ul>${rs.map(r=>`<li><label><input type="checkbox" data-s2="W${n}-${r}" ${st.s2[`W${n}-${r}`]?"checked":""}><span><i class="role r-${r}">${r}</i> ${esc(w[3][r])}</span></label></li>`).join("")}</ul><button type="button" class="xall" data-all>${rs.every(r=>st.s2[`W${n}-${r}`])?"Deselect all":"Select all"}</button></details>`}).join("");
+}
+function stage3(){
+ document.getElementById("s3").innerHTML=S3.map((s,k)=>`<details class="card ${s3Done(k)?"ok":""}" data-k="S${k}" ${open.has("S"+k)?"open":""}><summary><h3>Sprint ${k+1}: ${esc(s[0])}</h3><span class="n">${s[2].filter((_,j)=>st.s3[`S${k}-${j}`]).length+(st.s3[`S${k}-g`]?1:0)}/${s[2].length+1} <i class="chev" aria-hidden="true">▾</i></span><p class="meta">Weeks ${19+k*2}–${20+k*2} · ${esc(s[1])}</p></summary><ul>${s[2].map((d,j)=>`<li><label><input type="checkbox" data-s3="S${k}-${j}" ${st.s3[`S${k}-${j}`]?"checked":""}><span>${esc(d)}</span></label></li>`).join("")}<li><label><input type="checkbox" data-s3="S${k}-g" ${st.s3[`S${k}-g`]?"checked":""}><span><i class="role r-Gate">Gate</i> ${esc(s[3])}</span></label></li></ul><button type="button" class="xall" data-all>${s3Done(k)?"Deselect all":"Select all"}</button></details>`).join("");
+}
+function tally(){
+ const n=S1.filter((_,i)=>lDone(i)).length,xt=S1.reduce((a,L)=>a+L[4].length,0),xd=S1.reduce((a,L,i)=>a+(st.ex[lid(i)]||[]).length,0);
+ const w2=S2.filter((_,w)=>s2Done(w)).length,w3=S3.filter((_,k)=>s3Done(k)).length;
+ document.getElementById("ldone").textContent=n;document.getElementById("ltot").textContent=S1.length;
+ document.getElementById("xdone").textContent=xd;document.getElementById("xtot").textContent=xt;
+ document.getElementById("lbar").style.width=(xd/xt*100)+"%";document.getElementById("lpct").textContent=Math.round(xd/xt*100)+"%";
+ document.getElementById("s2done").textContent=w2;document.getElementById("s3done").textContent=w3;
+ document.getElementById("roles").innerHTML=RO.map(r=>{let t=0,d=0;S1.forEach((L,i)=>L[4].forEach((x,j)=>{if(x[0]===r){t++;if((st.ex[lid(i)]||[]).includes(j))d++}}));S2.forEach((_,w)=>{t++;if(st.s2[`W${w}-${r}`])d++});return `<div class="rb"><span><i class="role r-${r}">${r}</i> ${d}/${t}</span><div class="bar"><i style="width:${t?d/t*100:0}%"></i></div></div>`}).join("");
+ ft=frac((n/5+w2+w3*2)/4.33);
+ document.getElementById("pct").textContent=Math.round(ft*100)+"%";
+ draw();
+}
+function tline(){
+ const pm=ft*24,ci=P.findIndex(p=>pm<p[1]),cur=ci<0?5:ci;
+ const it=(k,t,c,ok)=>`<li><button type="button" data-go="${k}" class="${ok?"ok":""}" aria-current="${k===here}">${esc(t)}<span>${ok?"✓ Done":c}</span></button></li>`;
+ document.getElementById("tll").innerHTML=P.map((p,i)=>{let sub="";const cnt=i===0?[S1W.filter((_,w)=>[0,1,2,3,4].every(j=>lDone(w*5+j))).length,10,"weeks"]:i===1?[S2.filter((_,n)=>s2Done(n)).length,8,"weeks"]:i===2?[S3.filter((_,k)=>s3Done(k)).length,6,"sprints"]:null;
+  const can=i===sel&&i<3,xp=can&&!tcol.has(i);
+  if(xp&&i===0)sub=S1W.map((n,w)=>{const ix=[0,1,2,3,4].map(j=>w*5+j),d=ix.filter(lDone).length,xt=ix.reduce((a,q)=>a+S1[q][4].length,0),xd=ix.reduce((a,q)=>a+(st.ex[lid(q)]||[]).length,0);return it("wk"+w,`Week ${w+1}: ${n}`,xd+"/"+xt,d===5)}).join("");
+  if(xp&&i===1)sub=S2.map((w,n)=>it("W"+n,`Week ${n+11}: ${w[0]}`,RO.filter(r=>st.s2[`W${n}-${r}`]).length+"/4",s2Done(n))).join("");
+  if(xp&&i===2)sub=S3.map((s,k)=>it("S"+k,`Sprint ${k+1}: ${s[0]}`,(s[2].filter((_,j)=>st.s3[`S${k}-${j}`]).length+(st.s3[`S${k}-g`]?1:0))+"/"+(s[2].length+1),s3Done(k))).join("");
+  return `<li class="${i===sel?"sel":""} ${i<cur?"past":""} ${xp?"xp":""}"><button type="button" data-ti="${i}"${can?` aria-expanded="${xp}"`:""}><b>${i+1}</b><span>${esc(short(p[0]))}${can?`<i class="chev" aria-hidden="true">▾</i>`:""}<small>${esc(p[2])}${cnt?` · ${cnt[0]}/${cnt[1]} ${cnt[2]} done`:""}${i===cur?" · you are here":""}</small></span></button>${sub?`<ol class="tls">${sub}</ol>`:""}</li>`}).join("");
+ document.getElementById("tlg").setAttribute("aria-current",sel===-1);
+}
+const tl=document.getElementById("tl"),tlb=document.getElementById("tlbtn"),wide=()=>innerWidth>=1000;
+const tlSet=on=>{tl.classList.toggle("on",on);document.body.classList.toggle("tlon",on);tlb.setAttribute("aria-expanded",on)};
+document.addEventListener("click",e=>{if(!wide()&&tl.classList.contains("on")&&!e.target.closest("#tl,#tlbtn,#rsd")){e.preventDefault();e.stopPropagation();tlSet(false)}},true);
+tlb.addEventListener("click",()=>tlSet(!tl.classList.contains("on")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tl.classList.contains("on")&&!document.getElementById("rsd").open)tlSet(false)});
+tl.addEventListener("click",e=>{
+ const t=e.target.closest("[data-ti]"),g=e.target.closest("[data-go]");
+ if(t){const v=t.dataset.ti==="g"?"g":+t.dataset.ti;if(v===sel&&v<3){if(tcol.has(v))tcol.delete(v);else tcol.add(v);tline();return}tcol.delete(v);here="";lock=false;show(v);const vs=document.querySelector(".stg:not([hidden]),.extra:not([hidden])");if(vs)vs.scrollIntoView({behavior:"smooth"})}
+ else if(g){const k=g.dataset.go;let el=k.startsWith("wk")?document.getElementById(k):document.querySelector(`details[data-k="${k}"]`);
+  if(!el&&k.startsWith("wk")){role="All";all();el=document.getElementById(k)}
+  if(!el)return;if(el.tagName==="DETAILS"){open.add(k);el.open=true}el.scrollIntoView({behavior:"smooth",block:"start"});here=k;lock=true;tline()}
+ else return;
+ if(g&&!wide())tlSet(false);
+});
+tlSet(wide());
+document.getElementById("weeks").addEventListener("click",e=>{const h=e.target.closest(".wk>summary h3");if(!h)return;const k=h.closest(".wk").id;tlSet(true);here=k;lock=true;tline();const b=document.querySelector(`#tll [data-go="${k}"]`);if(b)b.scrollIntoView({block:"nearest"})});
+const spy=()=>{if(lock)return;const s=document.querySelector(".stg:not([hidden])");if(!s)return;let k="",pt=-1e9;s.querySelectorAll(".wk[id],details.card[data-k]").forEach(el=>{const top=el.getBoundingClientRect().top;if(top<innerHeight*.35&&top>pt+1){pt=top;k=el.id||el.dataset.k}});if(k!==here){here=k;document.querySelectorAll("#tll [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===here))}};
+let spyF=0;addEventListener("scroll",()=>{cancelAnimationFrame(spyF);spyF=requestAnimationFrame(spy)},{passive:true});
+["wheel","touchmove","keydown"].forEach(ev=>addEventListener(ev,()=>{if(lock){lock=false;spy()}},{passive:true}));
+const all=()=>{stage1();stage2();stage3();tally()};
+document.getElementById("filter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;role=b.dataset.f;all()});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.xk){if(d.open)xClosed.delete(d.dataset.xk);else xClosed.add(d.dataset.xk);return}if(d.dataset&&d.dataset.k){if(d.open)open.add(d.dataset.k);else open.delete(d.dataset.k)}},true);
+const mark=c=>{
+ if(c.dataset.x!==undefined){const k=c.dataset.k,x=+c.dataset.x,i=+k.slice(1)-1;let a=(st.ex[k]||[]).filter(v=>v!==x);if(c.checked)a.push(x);st.ex[k]=a;if(lDone(i)){if(!st.stamp[k])st.stamp[k]=ymd()}else delete st.stamp[k]}
+ else if(c.dataset.s2){if(c.checked)st.s2[c.dataset.s2]=ymd();else delete st.s2[c.dataset.s2]}
+ else if(c.dataset.s3){if(c.checked)st.s3[c.dataset.s3]=ymd();else delete st.s3[c.dataset.s3]}
+ else return false;
+ return true;
+};
+document.addEventListener("change",e=>{if(mark(e.target)){save();all()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-all]");if(!b)return;e.preventDefault();const bx=b.closest(".exd,.card");const cs=[...bx.querySelectorAll("input[type=checkbox]")];const on=!cs.every(c=>c.checked);cs.forEach(c=>{if(c.checked!==on){c.checked=on;mark(c)}});save();all()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fold]");if(!b)return;const on=b.dataset.fold==="1";const ids=[...S1W.map((_,w)=>"wk"+w),...S1.map((_,i)=>lid(i)),...S2.map((_,n)=>"W"+n),...S3.map((_,k)=>"S"+k)];if(on){const cur=[...document.querySelectorAll(".stg:not([hidden]) details[data-k]")].map(d=>d.dataset.k);cur.forEach(k=>open.add(k))}else ids.forEach(k=>open.delete(k));all()});
+for(const id of ["stage2","stage3"]){const sec=document.getElementById(id),w=sec.querySelector(".lhead");w.insertAdjacentHTML("afterend",`<div class="fold"><button type="button" data-fold="1">Expand all</button><button type="button" data-fold="0">Collapse all</button></div>`)}
+{const rsd=document.getElementById("rsd");const ask=()=>{rsd.showModal();document.getElementById("rsno").focus()};
+ document.getElementById("reset").addEventListener("click",ask);document.getElementById("tlreset").addEventListener("click",ask);
+ document.getElementById("rsno").addEventListener("click",()=>rsd.close());
+ document.getElementById("rsyes").addEventListener("click",()=>{st={ex:{},stamp:{},s2:{},s3:{}};save();all();rsd.close()});
+ rsd.addEventListener("click",e=>{if(e.target===rsd)rsd.close()})}
+
+{const w=S1W.findIndex((_,w)=>![0,1,2,3,4].every(j=>lDone(w*5+j)));open.add("wk"+(w<0?9:w))}
+all();
+{const pm=ft*24,i=P.findIndex(p=>pm<p[1]);show(i<0?5:i)}
+sync("Saved in this browser",false);
+(async()=>{try{
+ if(!window.claude||!window.claude.use){sync("Saved in this browser only",false);return}
+ const db=await window.claude.use("db"),u=await window.claude.use("user");
+ if(!db||!u){sync("Saved in this browser only: sign in to Claude to save to your account",false);return}
+ const id=await u.id();dbRef=db.collection("data/users/"+id).doc("progress");
+ const to=setTimeout(()=>sync("Couldn't reach your account yet; saved in this browser",false),10000);
+ dbRef.onSnapshot(s=>{clearTimeout(to);const r=s.exists?s.data():null;
+  if(!r&&s.metadata&&s.metadata.fromCache)return;
+  if(!remoteReady){remoteReady=true;
+   if(r&&(r.t||0)>(st.t||0)){copyIn(r);all();sync("Loaded from your account",true)}
+   else if((!r&&hasData())||(r&&(st.t||0)>(r.t||0))){if(!st.t)st.t=Date.now();pushRemote()}
+   else sync("Saved to your account",true);
+  }else if(r&&(r.t||0)>(st.t||0)&&!busy){copyIn(r);all();sync("Updated from another device at "+hm(),true)}
+ },()=>{clearTimeout(to);sync("Couldn't reach your account; saved in this browser",false)});
+}catch(e){sync("Saved in this browser only",false)}})();
+}
+</script>
+</body>
+</html>
