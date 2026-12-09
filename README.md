@@ -2,6 +2,8 @@
 
 An interactive page for going from manual tester to Product Engineer across six stages: Foundations, Small practices, Larger project, Ship and operate, Own the problem, and Switch.
 
+Stage 1 has 55 lessons over 11 weeks, each with step-by-step exercises that all build one project: [pe-prj](https://github.com/toringuyen162/pe-prj), a Test Run Tracker.
+
 ## Run it
 
 Open `index.html` in a browser. Nothing needs to be installed.
